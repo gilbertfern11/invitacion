@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiencia VIP Exclusiva 🍽️✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', -apple-system, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #060913;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- CONTENEDOR DE PARTÍCULAS INTERACTIVAS --- */
+        #particles-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -20px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.5;
+            }
+
+            90% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(-105vh) scale(1.3);
+                opacity: 0;
+            }
+        }
+
+        /* --- CONTENEDOR PRINCIPAL DE CRISTAL --- */
+        .glass-card {
+            width: 100%;
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 32px;
+            padding: 45px 30px;
+            text-align: center;
+            box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0px rgba(255, 255, 255, 0.1);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* --- PANTALLA 1: LOGEO VIP --- */
+        #login-panel {
+            display: block;
+            transition: all 0.5s ease;
+        }
+
+        .lock-icon {
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            display: inline-block;
+            filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.25));
+            animation: floatIcon 3.5s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        p {
+            color: #94a3b8;
+            font-size: 0.88rem;
+            line-height: 1.65;
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        .vip-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 18px;
+            color: #ffffff;
+            font-size: 1.15rem;
+            text-align: center;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            outline: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .vip-input:focus {
+            border-color: rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.03);
+        }
+
+        .error-message {
+            color: #f87171;
+            font-size: 0.82rem;
+            margin-top: 12px;
+            margin-bottom: 22px;
+            display: none;
+            font-weight: 300;
+        }
+
+        .btn-premium {
+            width: 100%;
+            background: #ffffff;
+            color: #090d16;
+            border: none;
+            border-radius: 14px;
+            padding: 18px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-premium:disabled {
+            background: rgba(255, 255, 255, 0.3) !important;
+            color: rgba(0, 0, 0, 0.5) !important;
+            cursor: not-allowed;
+        }
+
+        .btn-premium:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-premium::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -150%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: skewX(-25deg);
+            animation: shine 4s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                left: -150%;
+            }
+
+            25% {
+                left: 150%;
+            }
+
+            100% {
+                left: 150%;
+            }
+        }
+
+        .shake {
+            animation: shakeAnim 0.4s ease-in-out;
+        }
+
+        @keyframes shakeAnim {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            20%,
+            60% {
+                transform: translateX(-8px);
+            }
+
+            40%,
+            80% {
+                transform: translateX(8px);
+            }
+        }
+
+        /* --- PANTALLA 2: LA RULETA --- */
+        #wheel-panel {
+            display: none;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .roulette-container {
+            position: relative;
+            width: 295px;
+            height: 295px;
+            margin: 0 auto 30px auto;
+        }
+
+        .pointer {
+            position: absolute;
+            top: 50%;
+            left: -20px;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-top: 14px solid transparent;
+            border-bottom: 14px solid transparent;
+            border-left: 24px solid #f43f5e;
+            z-index: 20;
+            filter: drop-shadow(0 4px 12px rgba(244, 63, 94, 0.5));
+            transform-origin: left center;
+            transition: transform 0.1s ease;
+        }
+
+        .pointer.tick {
+            transform: translateY(-50%) rotate(-18deg);
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 6px solid rgba(255, 255, 255, 0.12);
+            position: relative;
+            overflow: hidden;
+            background: conic-gradient(#3b82f6 0deg 60deg,
+                    #10b981 60deg 120deg,
+                    #f59e0b 120deg 180deg,
+                    #ec4899 180deg 240deg,
+                    #8b5cf6 240deg 300deg,
+                    #d4af37 300deg 360deg);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6),
+                0 0 30px rgba(255, 255, 255, 0.03);
+        }
+
+        .images-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .slice-image-box {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            top: calc(50% - 25px);
+            left: calc(50% - 25px);
+            transform-origin: center center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .slice-image-box span {
+            font-size: 2.1rem;
+            transform: translateY(-92px);
+            display: inline-block;
+            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+        }
+
+        .i1 {
+            transform: rotate(30deg);
+        }
+
+        .i2 {
+            transform: rotate(90deg);
+        }
+
+        .i3 {
+            transform: rotate(150deg);
+        }
+
+        .i4 {
+            transform: rotate(210deg);
+        }
+
+        .i5 {
+            transform: rotate(270deg);
+        }
+
+        .i6 {
+            transform: rotate(330deg);
+        }
+
+        .wheel-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 42px;
+            height: 42px;
+            background: #ffffff;
+            border: 4px solid rgba(0, 0, 0, 0.04);
+            border-radius: 50%;
+            z-index: 15;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        /* --- MÓDULO INTERMEDIO DE DECISIÓN SORPRESA --- */
+        .mid-result-box {
+            margin-top: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 15px;
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.4s ease;
+        }
+
+        .mid-result-box.show {
+            display: block;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .btn-action-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-claim {
+            background: #f59e0b;
+            color: #090d16;
+        }
+
+        .btn-claim:hover {
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn-retry {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-retry:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* --- PANTALLA 3: PANEL DE RESULTADOS --- */
+        #result-panel {
+            display: none;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.5s ease;
+        }
+
+        .result-title {
+            color: #f59e0b;
+            font-size: 1.45rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            padding: 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            width: 100%;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.25);
+        }
+
+        .btn-wa:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.45);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="particles-container"></div>
+
+    <div class="glass-card" id="main-card">
+
+        <div id="login-panel">
+            <div class="lock-icon" id="lock-emoji">🔒</div>
+            <h1>Acceso Exclusivo</h1>
+            <p>Introduce tu código VIP digital para validar la credencial de acceso y desbloquear la experiencia de esta
+                noche.</p>
+
+            <input type="text" class="vip-input" id="vip-code" placeholder="CÓDIGO DE ACCESO" maxlength="12"
+                autocomplete="off">
+            <div class="error-message" id="error-txt">Código inválido. Verifica e intenta de nuevo.</div>
+
+            <button class="btn-premium" id="btn-enter">Validar Invitación</button>
+        </div>
+
+        <div id="wheel-panel">
+            <h1>Menú de Selección 🎡</h1>
+            <p id="wheel-desc">Dejemos que el azar decida la propuesta perfecta para nuestra cena de hoy...</p>
+
+            <div class="roulette-container">
+                <div class="pointer" id="pointer"></div>
+                <div class="wheel" id="wheel">
+                    <div class="images-container">
+                        <div class="slice-image-box i1"><span>🍕</span></div>
+                        <div class="slice-image-box i2"><span>🌯</span></div>
+                        <div class="slice-image-box i3"><span>🥩</span></div>
+                        <div class="slice-image-box i4"><span>🍔</span></div>
+                        <div class="slice-image-box i5"><span>🌮</span></div>
+                        <div class="slice-image-box i6"><span>🎁</span></div>
+                    </div>
+                    <div class="wheel-center"></div>
+                </div>
+            </div>
+
+            <button class="btn-premium" id="spin-button">Girar Ruleta</button>
+
+            <div class="mid-result-box" id="mid-box">
+                <p style="margin-bottom:10px; color:#fff;">Salió: <strong id="mid-plato"
+                        style="color:#f59e0b;"></strong></p>
+                <div class="btn-action-group">
+                    <button class="btn-premium btn-retry" id="btn-retry">Girar de nuevo 🔄</button>
+                    <button class="btn-premium btn-claim" id="btn-claim">Aceptar Premio 🎁</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="result-panel">
+            <div class="result-title">🎉 ¡Selección Confirmada! 🎉</div>
+            <p>El destino ha hablado y el menú elegido para la velada es: <br><strong id="plato-ganador"
+                    style="color:#ffffff; font-size:1.25rem; display:inline-block; margin-top:12px; font-weight:600;"></strong>
+            </p>
+            <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 18px; font-weight: 300;">La mesa está casi lista,
+                los momentos increíbles están garantizados. 😉</p>
+
+            <a href="#" class="btn-wa" id="btn-wa">Confirmar Reserva por WhatsApp 📱</a>
+        </div>
+
+    </div>
+
+    <script>
+        // Partículas flotantes de fondo
+        const container = document.getElementById('particles-container');
+        const numParticles = 22;
+        for (let i = 0; i < numParticles; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            const size = Math.random() * 70 + 40;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDuration = `${Math.random() * 9 + 7}s`;
+            particle.style.animationDelay = `${Math.random() * -14}s`;
+            container.appendChild(particle);
+        }
+
+        // Elementos DOM
+        const mainCard = document.getElementById("main-card");
+        const loginPanel = document.getElementById("login-panel");
+        const wheelPanel = document.getElementById("wheel-panel");
+        const resultPanel = document.getElementById("result-panel");
+
+        const btnEnter = document.getElementById("btn-enter");
+        const vipInput = document.getElementById("vip-code");
+        const errorTxt = document.getElementById("error-txt");
+        const lockEmoji = document.getElementById("lock-emoji");
+
+        const spinButton = document.getElementById("spin-button");
+        const wheel = document.getElementById("wheel");
+        const pointer = document.getElementById("pointer");
+        const platoGanadorTxt = document.getElementById("plato-ganador");
+        const btnWa = document.getElementById("btn-wa");
+
+        const wheelDesc = document.getElementById("wheel-desc");
+        const midBox = document.getElementById("mid-box");
+        const midPlato = document.getElementById("mid-plato");
+        const btnClaim = document.getElementById("btn-claim");
+        const btnRetry = document.getElementById("btn-retry");
+
+        const CODIGO_CORRECTO = "CENA2026";
+        const tuTelefono = "TU_NUMERO_AQUI";
+
+        let intentosRestantes = 3;
+        let opcionElegidaGlobal = null;
+        let rotacionAcumulada = 0;
+
+        // Opciones del array actualizadas con los nombres y emojis correctos
+        const opciones = [
+            { nombre: "Pizza 🍕", centroGrados: 30 },
+            { nombre: "Shawarma 🌯", centroGrados: 90 },
+            { nombre: "Cortes de Carne 🥩", centroGrados: 150 },
+            { nombre: "Hamburguesas 🍔", centroGrados: 210 },
+            { nombre: "Comida Mexicana 🌮", centroGrados: 270 },
+            { nombre: "¡Una Cena Sorpresa! 🍽️✨", centroGrados: 330 }
+        ];
+
+        btnEnter.addEventListener("click", () => {
+            const codigo = vipInput.value.trim().toUpperCase();
+            if (codigo === CODIGO_CORRECTO) {
+                errorTxt.style.display = "none";
+                lockEmoji.innerText = "🔓";
+                vipInput.style.borderColor = "rgba(34, 197, 94, 0.4)";
+
+                setTimeout(() => {
+                    loginPanel.style.opacity = "0";
+                    loginPanel.style.transform = "translateY(20px)";
+                    setTimeout(() => {
+                        loginPanel.style.display = "none";
+                        wheelPanel.style.display = "block";
+                        setTimeout(() => {
+                            wheelPanel.style.opacity = "1";
+                            wheelPanel.style.transform = "scale(1)";
+                        }, 50);
+                    }, 400);
+                }, 400);
+            } else {
+                mainCard.classList.remove("shake");
+                void mainCard.offsetWidth;
+                mainCard.classList.add("shake");
+                errorTxt.style.display = "block";
+                vipInput.value = "";
+                setTimeout(() => mainCard.classList.remove("shake"), 400);
+            }
+        });
+
+        vipInput.addEventListener("keypress", (e) => { if (e.key === "Enter") btnEnter.click(); });
+
+        // Motor físico interactivo
+        function animateWheel(duration, totalRotation, startRotation, onTick, onComplete) {
+            const startTime = performance.now();
+            let lastSegment = -1;
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                const currentRotation = startRotation + (totalRotation * easeOut);
+
+                wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+                const normalizedAngle = (currentRotation % 360);
+                const absoluteArrowAngle = (270 - normalizedAngle + 360) % 360;
+                const currentSegment = Math.floor(absoluteArrowAngle / 60);
+
+                if (currentSegment !== lastSegment && progress < 0.98) {
+                    lastSegment = currentSegment;
+                    onTick();
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    onComplete(currentRotation);
+                }
+            }
+            requestAnimationFrame(update);
+        }
+
+        function ejecutarGiro() {
+            spinButton.style.display = "none";
+            midBox.classList.remove("show");
+            intentosRestantes--;
+
+            const indiceAzar = Math.floor(Math.random() * opciones.length);
+            opcionElegidaGlobal = opciones[indiceAzar];
+
+            const variacionAleatoria = (Math.random() * 30) - 15;
+            const posicionFinalPorcion = opcionElegidaGlobal.centroGrados + variacionAleatoria;
+
+            const anguloDestinoFisico = (270 - posicionFinalPorcion + 360) % 360;
+            const posicionActualNormalizada = rotacionAcumulada % 360;
+
+            let deltaGiro = anguloDestinoFisico - posicionActualNormalizada;
+            if (deltaGiro <= 0) deltaGiro += 360;
+
+            const giroTotalRequerido = 1800 + deltaGiro;
+
+            const doPointerTick = () => {
+                pointer.classList.add("tick");
+                setTimeout(() => pointer.classList.remove("tick"), 60);
+            };
+
+            animateWheel(4700, giroTotalRequerido, rotacionAcumulada, doPointerTick, (nuevaRotacionFinal) => {
+                rotacionAcumulada = nuevaRotacionFinal;
+                lanzarExplosionConfeti();
+
+                setTimeout(() => {
+                    if (intentosRestantes > 0) {
+                        midPlato.innerText = opcionElegidaGlobal.nombre;
+                        btnRetry.innerText = `Girar de nuevo 🔄 (Queda ${intentosRestantes})`;
+                        midBox.classList.add("show");
+                    } else {
+                        mostrarPantallaFinal();
+                    }
+                }, 500);
+            });
+        }
+
+        spinButton.addEventListener("click", ejecutarGiro);
+        btnRetry.addEventListener("click", ejecutarGiro);
+        btnClaim.addEventListener("click", mostrarPantallaFinal);
+
+        function mostrarPantallaFinal() {
+            wheelPanel.style.opacity = "0";
+            wheelPanel.style.transform = "translateY(-20px)";
+
+            setTimeout(() => {
+                wheelPanel.style.display = "none";
+                platoGanadorTxt.innerText = opcionElegidaGlobal.nombre;
+
+                const mensaje = encodeURIComponent(`¡El acceso VIP ha sido un éxito total! 🎡 La ruleta determinó nuestro menú: ${opcionElegidaGlobal.nombre}. ¡La invitación queda reservada oficialmente! 🍽️💙`);
+                btnWa.href = `https://wa.me/${tuTelefono}?text=${mensaje}`;
+
+                resultPanel.style.display = "block";
+                setTimeout(() => {
+                    resultPanel.style.opacity = "1";
+                    resultPanel.style.transform = "scale(1)";
+                }, 50);
+            }, 400);
+        }
+
+        function lanzarExplosionConfeti() {
+            var duration = 2.0 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({ particleCount: 4, angle: 60, spread: 55, origin: { x: 0, y: 0.8 } });
+                confetti({ particleCount: 4, angle: 120, spread: 55, origin: { x: 1, y: 0.8 } });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+    </script>
+</body>
+
+</html>
