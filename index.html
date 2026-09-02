@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión Especial | Feliz Cumple Mes ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+            position: relative;
+            background-color: #0b0e14;
+        }
+
+        /* --- TELARAÑAS DE FONDO EN LAS ESQUINAS --- */
+        .web {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            pointer-events: none;
+            opacity: 0.25;
+            z-index: 1;
+        }
+
+        .web-top-left {
+            top: 0;
+            left: 0;
+        }
+
+        .web-top-right {
+            top: 0;
+            right: 0;
+            transform: scaleX(-1);
+        }
+
+        .web-bottom-left {
+            bottom: 0;
+            left: 0;
+            transform: scaleY(-1);
+        }
+
+        .web-bottom-right {
+            bottom: 0;
+            right: 0;
+            transform: scale(-1);
+        }
+
+        /* Destellos flotantes arácnidos */
+        .spider-web-particle {
+            position: absolute;
+            background: rgba(0, 210, 255, 0.25);
+            border-radius: 50%;
+            filter: blur(10px);
+            animation: float 18s linear infinite;
+        }
+
+        .p1 {
+            width: 140px;
+            height: 140px;
+            top: 10%;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .p2 {
+            width: 180px;
+            height: 180px;
+            top: 65%;
+            left: -150px;
+            animation-delay: 6s;
+            background: rgba(229, 9, 20, 0.2);
+        }
+
+        @keyframes float {
+            from {
+                transform: translateX(0) translateY(0);
+            }
+
+            to {
+                transform: translateX(calc(100vw + 200px)) translateY(-40px);
+            }
+        }
+
+        /* Tarjeta Estilo Neón */
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(19, 24, 34, 0.93);
+            backdrop-filter: blur(12px);
+            border: 2px solid #e50914;
+            border-radius: 28px;
+            padding: 35px 28px;
+            text-align: center;
+            box-shadow: 0 0 35px rgba(229, 9, 20, 0.35), inset 0 0 15px rgba(0, 210, 255, 0.15);
+            transition: .5s;
+            z-index: 10;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #e50914;
+            color: #ffffff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            box-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+        }
+
+        .card h1 {
+            color: #ffffff;
+            font-size: 1.75rem;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            color: #00d2ff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card p {
+            color: #c9d1d9;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .details-box {
+            background-color: #1c212c;
+            border-left: 4px solid #00d2ff;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .details-box p {
+            margin: 8px 0;
+            font-size: 0.95rem;
+            color: #f0f6fc;
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #e50914, #b20710);
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 16px 28px;
+            border-radius: 50px;
+            transition: .3s;
+            box-shadow: 0 8px 20px rgba(229, 9, 20, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(229, 9, 20, 0.6);
+        }
+
+        button:active {
+            transform: scale(.97);
+        }
+
+        .fade {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.4s ease;
+        }
+
+        .success {
+            color: #25D366;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .image {
+            width: 100%;
+            border-radius: 16px;
+            margin-top: 18px;
+            border: 2px solid #00d2ff;
+            box-shadow: 0 8px 20px rgba(0, 210, 255, 0.2);
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            margin-top: 20px;
+            width: 100%;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            transition: transform 0.2s ease;
+        }
+
+        .btn-whatsapp:hover {
+            transform: scale(1.03);
+        }
+
+        small {
+            display: block;
+            margin-top: 15px;
+            color: #8b949e;
+        }
+
+        @media(max-width:480px) {
+            .card {
+                padding: 28px 20px;
+            }
+
+            .card h1 {
+                font-size: 1.45rem;
+            }
+
+            .card p {
+                font-size: 0.95rem;
+            }
+
+            .web {
+                width: 220px;
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TELARAÑAS SVG DE FONDO -->
+    <svg class="web web-top-left" viewBox="0 0 100 100">
+        <path d="M0,0 L100,0 M0,0 L0,100 M0,0 L90,30 M0,0 L70,70 M0,0 L30,90" stroke="#00d2ff" stroke-width="0.8"
+            fill="none" />
+        <path d="M20,0 Q20,20 0,20 M40,0 Q40,40 0,40 M60,0 Q60,60 0,60 M80,0 Q80,80 0,80 M100,0 Q100,100 0,100"
+            stroke="#e50914" stroke-width="0.6" fill="none" />
+    </svg>
+
+    <svg class="web web-top-right" viewBox="0 0 100 100">
+        <path d="M0,0 L100,0 M0,0 L0,100 M0,0 L90,30 M0,0 L70,70 M0,0 L30,90" stroke="#00d2ff" stroke-width="0.8"
+            fill="none" />
+        <path d="M20,0 Q20,20 0,20 M40,0 Q40,40 0,40 M60,0 Q60,60 0,60 M80,0 Q80,80 0,80 M100,0 Q100,100 0,100"
+            stroke="#e50914" stroke-width="0.6" fill="none" />
+    </svg>
+
+    <svg class="web web-bottom-left" viewBox="0 0 100 100">
+        <path d="M0,0 L100,0 M0,0 L0,100 M0,0 L90,30 M0,0 L70,70 M0,0 L30,90" stroke="#00d2ff" stroke-width="0.8"
+            fill="none" />
+        <path d="M20,0 Q20,20 0,20 M40,0 Q40,40 0,40 M60,0 Q60,60 0,60 M80,0 Q80,80 0,80 M100,0 Q100,100 0,100"
+            stroke="#e50914" stroke-width="0.6" fill="none" />
+    </svg>
+
+    <svg class="web web-bottom-right" viewBox="0 0 100 100">
+        <path d="M0,0 L100,0 M0,0 L0,100 M0,0 L90,30 M0,0 L70,70 M0,0 L30,90" stroke="#00d2ff" stroke-width="0.8"
+            fill="none" />
+        <path d="M20,0 Q20,20 0,20 M40,0 Q40,40 0,40 M60,0 Q60,60 0,60 M80,0 Q80,80 0,80 M100,0 Q100,100 0,100"
+            stroke="#e50914" stroke-width="0.6" fill="none" />
+    </svg>
+
+    <!-- Partículas flotantes -->
+    <div class="spider-web-particle p1"></div>
+    <div class="spider-web-particle p2"></div>
+
+    <div class="card" id="card">
+        <div id="content" class="show">
+            <span class="badge">Misión Especial 🕷️</span>
+            <h1>¡NUESTRO CUMPLE MES!</h1>
+            <div class="subtitle">❤️ ¡Feliz Cumple Mes, Mi Amor! ❤️</div>
+
+            <p>
+                Gracias por cada momento increíble a tu lado. ¡Mi sentido arácnido dice que celebrar nuestro amor en el
+                cine es el plan perfecto para hoy! 🕸️✨
+            </p>
+
+            <div class="details-box">
+                <p>🍿 <strong>Plan:</strong> Cita de Cumple Mes</p>
+                <p>🎬 <strong>Película:</strong> Spider-Man</p>
+                <p>✨ <strong>Incluye:</strong> Cotufas, refresco y infinitos besos</p>
+            </div>
+
+            <p style="font-weight: 600; color: #fff;">¿Aceptas ser mi acompañante oficial?</p>
+
+            <button id="inviteButton">
+                Aceptar la Misión 🕷️✨
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const button = document.getElementById("inviteButton");
+        const content = document.getElementById("content");
+
+        // REEMPLAZA ESTE NÚMERO POR EL TUYO (Código de país + número, sin el '+')
+        const tuNumeroWhatsApp = "584249113490";
+
+        button.addEventListener("click", () => {
+            content.classList.remove("show");
+            content.classList.add("fade");
+
+            setTimeout(() => {
+                content.innerHTML = `
+                    <div class="success">
+                        🎉 ¡MISIÓN ACEPTADA! 🍿
+                    </div>
+
+                    <p style="font-size:1.05rem;">
+                        ¡Feliz Cumple Mes! Gracias por hacer cada día a tu lado único y especial. Nos vemos en el cine... ❤️🕷️
+                    </p>
+
+                    <img class="image" src="https://i.gifer.com/6ZKS.gif" alt="Spider-Man Cine">
+
+                    <a href="https://api.whatsapp.com/send?phone=${tuNumeroWhatsApp}&text=%C2%A1S%C3%AD%20acepto%20la%20misi%C3%B3n!%20%E2%9D%A4%EF%B8%8F%20%C2%A1Feliz%20cumple%20mes!%20Listos%20para%20Spider-Man%20🍿🎬" 
+                       class="btn-whatsapp" 
+                       target="_blank" 
+                       rel="noopener noreferrer">
+                       Confirmar por WhatsApp 💬
+                    </a>
+
+                    <small>💙 ¡Un mes más juntos y que vengan muchos más!</small>
+                `;
+
+                content.classList.remove("fade");
+                content.classList.add("show");
+            }, 400);
+        });
+    </script>
+
+</body>
+
+</html>
